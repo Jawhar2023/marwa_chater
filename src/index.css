@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === PIANO LIGHT LUXURY PALETTE === */
+    --background: 45 30% 97%;
+    --foreground: 30 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 20% 12%;
+
+    /* Gold Primary */
+    --primary: 38 72% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 30% 93%;
+    --secondary-foreground: 30 20% 20%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 30 15% 45%;
+
+    --accent: 38 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 38 20% 86%;
+    --input: 40 25% 95%;
+    --ring: 38 72% 48%;
+
+    --radius: 0.75rem;
+
+    /* === CUSTOM PIANO TOKENS === */
+    --gold: 38 72% 48%;
+    --gold-bright: 43 85% 60%;
+    --gold-dim: 38 40% 65%;
+    --ivory: 48 40% 97%;
+    --piano-black: 30 20% 10%;
+    --piano-wood: 25 30% 88%;
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 38 30% 70% / 0.3;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(38 72% 45%), hsl(43 85% 62%), hsl(35 65% 42%));
+    --gradient-dark: linear-gradient(180deg, hsl(45 30% 97%), hsl(40 25% 93%));
+    --gradient-hero: linear-gradient(to bottom, hsl(30 20% 10% / 0.1) 0%, hsl(30 20% 8% / 0.55) 60%, hsl(45 30% 97%) 100%);
+    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(38 72% 55% / 0.1) 0%, transparent 70%);
+    --gradient-section: linear-gradient(180deg, hsl(45 30% 97%) 0%, hsl(40 25% 93%) 50%, hsl(45 30% 97%) 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 0 30px hsl(38 72% 48% / 0.2);
+    --shadow-card: 0 4px 24px hsl(30 20% 20% / 0.08);
+    --shadow-hero: 0 20px 60px hsl(30 20% 10% / 0.15);
+
+    /* Sidebar */
+    --sidebar-background: 45 30% 97%;
+    --sidebar-foreground: 30 20% 20%;
+    --sidebar-primary: 38 72% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 25% 93%;
+    --sidebar-accent-foreground: 30 20% 20%;
+    --sidebar-border: 38 20% 86%;
+    --sidebar-ring: 38 72% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    border: 1px solid hsl(var(--glass-border));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Gold text gradient */
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: hsl(var(--gold));
+  }
+
+  /* Hero headline – luxury dark background */
+  .hero-headline {
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+    letter-spacing: -0.025em;
+  }
+  .hero-headline .text-gold-gradient {
+    filter: drop-shadow(0 0 20px hsl(43 80% 55% / 0.35)) drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+  /* Hero section label – accent line + text */
+  .hero-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: hsl(43 78% 58%);
+  }
+  /* Hero subtext – warm, readable */
+  .hero-lead {
+    color: hsl(40 25% 92%);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  .hero-muted {
+    color: hsl(38 20% 78%);
+  }
+  /* Hero CTA primary – rich gold */
+  .hero-cta-primary {
+    background: linear-gradient(135deg, hsl(40 75% 48%), hsl(43 88% 58%), hsl(38 72% 45%));
+    color: hsl(0 0% 100%);
+    box-shadow: 0 4px 20px hsl(38 72% 48% / 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .hero-cta-primary:hover {
+    box-shadow: 0 6px 28px hsl(43 85% 55% / 0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+    filter: brightness(1.05);
+  }
+  /* Hero CTA secondary */
+  .hero-cta-secondary {
+    color: hsl(43 75% 88%);
+    border: 1.5px solid hsl(43 60% 55% / 0.6);
+    background: hsl(30 20% 12% / 0.4);
+    backdrop-filter: blur(12px);
+  }
+  .hero-cta-secondary:hover {
+    background: hsl(38 40% 25% / 0.5);
+    border-color: hsl(43 70% 60% / 0.8);
+    color: hsl(43 80% 92%);
+  }
+  /* Hero badges */
+  .hero-badge {
+    background: hsl(30 25% 14% / 0.6);
+    border: 1px solid hsl(38 30% 35% / 0.5);
+    color: hsl(40 25% 88%);
+    backdrop-filter: blur(10px);
+  }
+  /* Moving “video” sweep – luxury progress feel */
+  @keyframes hero-sweep {
+    0% { transform: translateX(-100%); opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { transform: translateX(100vw); opacity: 0.6; }
+  }
+  .hero-sweep {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    background: linear-gradient(90deg, transparent, hsl(38 72% 55% / 0.15), transparent);
+    animation: hero-sweep 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Hero photo: Ken Burns (slow zoom & pan) */
+  @keyframes hero-photo-kenburns {
+    0% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.06) translate(-1%, -0.5%); }
+    100% { transform: scale(1.1) translate(1%, 0.5%); }
+  }
+  .hero-photo-kenburns {
+    animation: hero-photo-kenburns 20s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  /* Golden light pulse (window / reflection feel) */
+  @keyframes hero-golden-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.5; }
+  }
+  .hero-golden-pulse {
+    background: radial-gradient(
+      ellipse 80% 60% at 50% 40%,
+      hsl(38 75% 65% / 0.25),
+      transparent 50%
+    );
+    animation: hero-golden-pulse 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Gallery slow horizontal scroll */
+  @keyframes gallery-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .gallery-scroll-track {
+    animation: gallery-scroll 45s linear infinite;
+  }
+  .gallery-scroll-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* Divider line */
+  .gold-line {
+    height: 1px;
+    background: var(--gradient-gold);
+    opacity: 0.3;
+  }
+
+  /* Glow underline on hover */
+  .hover-gold-underline {
+    position: relative;
+  }
+  .hover-gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gradient-gold);
+    transition: width 0.4s ease;
+  }
+  .hover-gold-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Piano key hover effect */
+  .piano-key-white {
+    background: hsl(var(--ivory));
+    border: 1px solid hsl(38 20% 78%);
+    transition: all 0.15s ease;
+  }
+  .piano-key-white:hover {
+    background: hsl(var(--gold-bright));
+    transform: scaleY(1.03);
+    box-shadow: 0 6px 20px hsl(38 72% 48% / 0.3);
+  }
+  .piano-key-black {
+    background: hsl(30 20% 15%);
+    transition: all 0.15s ease;
+  }
+  .piano-key-black:hover {
+    background: hsl(var(--gold));
+    box-shadow: 0 4px 15px hsl(38 72% 48% / 0.4);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold-dim));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold));
+}
